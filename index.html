@@ -1,0 +1,663 @@
+Your HTML file is ready
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- htmlaunch:enhanced:v2 -->
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22hsl(69%2C72%25%2C58%25)%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22hsl(99%2C72%25%2C44%25)%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22url(%23g)%22%2F%3E%3Ctext%20x%3D%2232%22%20y%3D%2246%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-sans-serif%2Csystem-ui%2C-apple-system%2CSegoe%20UI%2Csans-serif%22%20font-size%3D%2238%22%20font-weight%3D%22800%22%20fill%3D%22%23ffffff%22%3EG%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#6a147b">
+<meta name="description" content="Grade 1 English Language Arts Interactive Quiz | deployed with HTMLaunch">
+<link rel="canonical" href="https://Macthesmalwa.github.io/grade-1-english-language-arts-interactiv/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Grade 1 English Language Arts Interactive Quiz">
+<meta property="og:title" content="Grade 1 English Language Arts Interactive Quiz">
+<meta property="og:description" content="Grade 1 English Language Arts Interactive Quiz | deployed with HTMLaunch">
+<meta property="og:url" content="https://Macthesmalwa.github.io/grade-1-english-language-arts-interactiv/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fgrade-1-english-language-arts-interactiv%2F?w=1200&h=630">
+<meta property="og:image:alt" content="Grade 1 English Language Arts Interactive Quiz">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Grade 1 English Language Arts Interactive Quiz">
+<meta name="twitter:description" content="Grade 1 English Language Arts Interactive Quiz | deployed with HTMLaunch">
+<meta name="twitter:image" content="https://s.wordpress.com/mshots/v1/https%3A%2F%2FMacthesmalwa.github.io%2Fgrade-1-english-language-arts-interactiv%2F?w=1200&h=630">
+<meta name="twitter:image:alt" content="Grade 1 English Language Arts Interactive Quiz">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grade 1 English Language Arts Interactive Quiz</title>
+<style>
+  :root {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-tertiary: #334155;
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --accent: #38bdf8;
+    --accent-hover: #0284c7;
+    --correct: #22c55e;
+    --correct-bg: rgba(34, 197, 94, 0.15);
+    --wrong: #ef4444;
+    --wrong-bg: rgba(239, 68, 68, 0.15);
+    --border: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    padding: 20px;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    padding: 30px 20px;
+    background: var(--bg-secondary);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    margin-bottom: 30px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+  }
+
+  header h1 {
+    color: var(--accent);
+    font-size: 2rem;
+    margin-bottom: 8px;
+  }
+
+  header p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+  }
+
+  .progress-bar-container {
+    position: sticky;
+    top: 10px;
+    z-index: 100;
+    background: var(--bg-secondary);
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    margin-bottom: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  }
+
+  .progress-track {
+    flex-grow: 1;
+    height: 10px;
+    background: var(--bg-primary);
+    border-radius: 5px;
+    margin: 0 15px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #38bdf8, #818cf8);
+    transition: width 0.3s ease;
+  }
+
+  .section-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 30px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+
+  .section-header {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: rgba(56, 189, 248, 0.15);
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-size: 1.5rem;
+    color: var(--text-primary);
+  }
+
+  .rule-box {
+    background: rgba(15, 23, 42, 0.6);
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    margin-bottom: 20px;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+  }
+
+  .story-box {
+    background: #162032;
+    border: 1px solid #334155;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+  }
+
+  .story-box h3 {
+    color: #fbbf24;
+    margin-bottom: 8px;
+    font-size: 1.15rem;
+  }
+
+  .story-box p {
+    font-size: 1.05rem;
+    color: #e2e8f0;
+  }
+
+  .question-block {
+    background: rgba(15, 23, 42, 0.45);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+
+  .question-text {
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .emoji-badge {
+    font-size: 1.6rem;
+    background: var(--bg-tertiary);
+    padding: 4px 10px;
+    border-radius: 8px;
+  }
+
+  .options-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--bg-tertiary);
+    padding: 12px 15px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .option-label:hover {
+    background: #3e4c63;
+  }
+
+  .option-label input[type="radio"] {
+    accent-color: var(--accent);
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+  }
+
+  .option-label.selected {
+    border-color: var(--accent);
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  .option-label.correct-ans {
+    border-color: var(--correct) !important;
+    background: var(--correct-bg) !important;
+  }
+
+  .option-label.wrong-ans {
+    border-color: var(--wrong) !important;
+    background: var(--wrong-bg) !important;
+  }
+
+  .feedback {
+    margin-top: 12px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    display: none;
+    font-weight: 500;
+  }
+
+  .feedback.correct {
+    display: block;
+    background: var(--correct-bg);
+    color: #86efac;
+    border: 1px solid var(--correct);
+  }
+
+  .feedback.wrong {
+    display: block;
+    background: var(--wrong-bg);
+    color: #fca5a5;
+    border: 1px solid var(--wrong);
+  }
+
+  .controls {
+    text-align: center;
+    margin: 35px 0;
+  }
+
+  .btn {
+    background: var(--accent);
+    color: #0f172a;
+    border: none;
+    padding: 15px 36px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(56, 189, 248, 0.3);
+  }
+
+  .btn:hover:not(:disabled) {
+    background: #7dd3fc;
+    transform: translateY(-2px);
+  }
+
+  .btn:disabled {
+    background: #475569;
+    color: #94a3b8;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+
+  .btn-reset {
+    background: var(--bg-tertiary);
+    color: var(--text-primary);
+    margin-left: 12px;
+    display: none;
+    box-shadow: none;
+    border: 1px solid var(--border);
+  }
+
+  .btn-reset:hover {
+    background: #475569;
+  }
+
+  .submit-hint {
+    color: #fbbf24;
+    font-size: 0.9rem;
+    margin-top: 10px;
+  }
+
+  .score-card {
+    display: none;
+    background: linear-gradient(135deg, #1e293b, #0f172a);
+    border: 2px solid var(--accent);
+    border-radius: 16px;
+    padding: 30px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+  }
+
+  .score-card h2 {
+    font-size: 1.8rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .score-number {
+    font-size: 3rem;
+    font-weight: 800;
+    color: var(--correct);
+    margin: 10px 0;
+  }
+
+  .score-message {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Grade 1 English Language Arts Quiz</h1>
+    <p>Reading, Grammar &amp; Writing Practice Assessment</p>
+  </header>
+
+  <div class="progress-bar-container">
+    <span id="progress-text">Answered: 0 / 52</span>
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <span id="percent-text">0%</span>
+  </div>
+
+  <div class="score-card" id="score-card">
+    <h2>Quiz Results</h2>
+    <div class="score-number" id="score-display">0 / 52</div>
+    <p class="score-message" id="score-message"></p>
+  </div>
+
+  <form id="quiz-form"></form>
+
+  <div class="controls">
+    <button type="button" class="btn" id="submit-btn" disabled>Submit Quiz</button>
+    <button type="button" class="btn btn-reset" id="reset-btn">Retake Quiz</button>
+    <p class="submit-hint" id="submit-hint">Please answer all 52 questions to unlock the Submit button.</p>
+  </div>
+</div>
+
+<script>
+const quizSections = [
+  {
+    tag: "Reading & Grammar • Unit 3 Week 1",
+    title: "1. Fantasy and Nouns",
+    rule: "Fantasy has things that cannot really happen. A noun names a person, place, animal or thing.",
+    storyTitle: "A Helper at the Park",
+    storyText: "Mia drops her bag at the park.<br>A turtle picks up the bag.<br>&ldquo;Here it is!&rdquo; says the turtle.<br>Mia smiles.",
+    questions: [
+      { q: "1. Where does the story happen?", options: ["at the park", "at school", "at home"], ans: 0, exp: "The first sentence states: 'Mia drops her bag at the park.'" },
+      { q: "2. Why is this a fantasy?", options: ["Mia smiles.", "The turtle talks.", "The bag drops."], ans: 1, exp: "Turtles cannot talk in real life, which makes this story a fantasy." },
+      { q: "3. Who tells the story?", options: ["Mia", "the turtle", "a voice outside"], ans: 2, exp: "An outside narrator tells the story using 'Mia' and 'she'." },
+      { q: "4. Which noun names a thing Mia drops?", options: ["smiles", "drops", "bag"], ans: 2, exp: "'Bag' is a noun naming a thing that Mia drops." },
+      { q: "5. Which noun names an animal?", options: ["park", "turtle", "bag"], ans: 1, exp: "'Turtle' is an animal." },
+      { q: "6. Who drops the bag?", options: ["Dad", "Mia", "the turtle"], ans: 1, exp: "Mia drops her bag at the park." },
+      { q: "7. Who picks up the bag?", options: ["Mia", "Dad", "the turtle"], ans: 2, exp: "A turtle picks up the bag." },
+      { q: "8. What does Mia do at the end?", options: ["She smiles.", "She runs.", "She cries."], ans: 0, exp: "At the end of the story, Mia smiles." },
+      { q: "9. Which noun names a place?", options: ["bag", "park", "smiles"], ans: 1, exp: "'Park' is a noun that names a place." },
+      { q: "10. Which noun names a person?", options: ["Mia", "park", "turtle"], ans: 0, exp: "'Mia' is the name of a person." }
+    ]
+  },
+  {
+    tag: "Reading & Grammar",
+    title: "2. Singular and Plural Nouns",
+    rule: "Singular means one. Plural means more than one.",
+    storyTitle: "A Map Helps",
+    storyText: "A map shows where places are.<br>A park map may show one pond.<br>It may also show two paths.<br>Use the map to find your way.",
+    questions: [
+      { q: "1. What is the text mostly about?", options: ["fish", "maps", "games"], ans: 1, exp: "The passage explains what maps show and how they help." },
+      { q: "2. What detail shows how a map can help?", options: ["A map can show paths.", "A fish can swim.", "A duck can fly."], ans: 0, exp: "Showing paths helps you find your way." },
+      { q: "3. Why is this nonfiction?", options: ["A map talks.", "It tells a magic story.", "It gives facts."], ans: 2, exp: "Nonfiction gives real facts and information." },
+      { q: "4. Which word names one place?", options: ["paths", "pond", "places"], ans: 1, exp: "'Pond' is singular and names one place." },
+      { q: "5. Which word fits after two?", options: ["paths", "path", "map"], ans: 0, exp: "Because 'two' is more than one, use the plural noun 'paths'." },
+      { q: "6. What can a park map show one of?", options: ["a shop", "a pond", "a bed"], ans: 1, exp: "The text says: 'A park map may show one pond.'" },
+      { q: "7. How many paths are in the text?", options: ["one", "three", "two"], ans: 2, exp: "The text states: 'It may also show two paths.'" },
+      { q: "8. Which word means more than one place?", options: ["place", "places", "pond"], ans: 1, exp: "'Places' is plural (more than one place)." },
+      { q: "9. Which word names one path?", options: ["path", "paths", "maps"], ans: 0, exp: "'Path' is singular and means one path." },
+      { q: "10. What would help you find your way?", options: ["a cap", "a ball", "a map"], ans: 2, exp: "The last sentence says: 'Use the map to find your way.'" }
+    ]
+  },
+  {
+    tag: "Reading & Grammar • Unit 3 Week 1",
+    title: "3. Possessive Nouns",
+    rule: "A possessive noun shows who owns something. Use an apostrophe to show who owns something.",
+    storyTitle: "The Little Clock",
+    storyText: "First, Ali's clock rings.<br>&ldquo;Time for school!&rdquo; says the clock.<br>Then Ali gets his bag.<br>At school, he sees the boys' bags by the door.",
+    questions: [
+      { q: "1. What tells Ali it is time for school?", options: ["His bag", "The clock", "The boys"], ans: 1, exp: "'Time for school!' says the clock." },
+      { q: "2. Where is Ali going?", options: ["to school", "to the park", "to the shop"], ans: 0, exp: "Ali gets ready and goes to school." },
+      { q: "3. What makes this story a fantasy?", options: ["Ali has a bag.", "Ali goes to school.", "The clock talks."], ans: 2, exp: "Clocks cannot speak in real life." },
+      { q: "4. Which phrase tells who owns the clock?", options: ["Ali's clock", "Alis' clock", "Alis clock"], ans: 0, exp: "Use an apostrophe + s ('Ali's') for one owner." },
+      { q: "5. Which phrase shows that more than one boy owns bags?", options: ["the boy's bags", "the boys' bags", "the boys bags"], ans: 1, exp: "Put the apostrophe after the s ('boys'') when more than one boy owns something." },
+      { q: "6. Who is the story about?", options: ["Ali", "Mia", "Lina"], ans: 0, exp: "The main character in the story is Ali." },
+      { q: "7. Where are the boys' bags?", options: ["by the door", "in the park", "on the bed"], ans: 0, exp: "He sees the boys' bags by the door." },
+      { q: "8. What does Ali take to school?", options: ["his clock", "his bag", "his bed"], ans: 1, exp: "Then Ali gets his bag." },
+      { q: "9. What mark shows the clock belongs to Ali?", options: ["a period", "a comma", "an apostrophe"], ans: 2, exp: "An apostrophe (') shows ownership." },
+      { q: "10. If one boy owns a bag, which phrase fits?", options: ["the boys' bag", "the boy's bag", "the boys bag"], ans: 1, exp: "For one boy, add 's ('the boy's bag')." }
+    ]
+  },
+  {
+    tag: "Reading & Grammar • Unit 3 Week 2",
+    title: "4. Common and Proper Nouns",
+    rule: "A common noun names any person, place, animal or thing. A proper noun is a special name. It starts with a capital.",
+    storyTitle: "Let Us Plant",
+    storyText: "Lina: I put a seed in a pot.<br>Omar: I put soil on the seed.<br>Lina: Now I add water.<br>Omar: Let us put the pot in the sun.",
+    questions: [
+      { q: "1. Who says to put the pot in the sun?", options: ["Lina", "Omar", "Dad"], ans: 1, exp: "Omar says: 'Let us put the pot in the sun.'" },
+      { q: "2. What happens before Lina adds water?", options: ["The plant gets tall.", "Omar puts soil on the seed.", "They pick a flower."], ans: 1, exp: "Right before Lina adds water, Omar puts soil on the seed." },
+      { q: "3. What may happen next?", options: ["The seed may grow.", "The pot may talk.", "The sun may turn off."], ans: 0, exp: "With soil, water, and sun, the seed may grow." },
+      { q: "4. Which word is a special name?", options: ["pot", "seed", "Lina"], ans: 2, exp: "'Lina' is a proper noun (special name) and starts with a capital letter." },
+      { q: "5. Which word is a common noun?", options: ["Omar", "pot", "Lina"], ans: 1, exp: "'Pot' names any thing, so it is a common noun." },
+      { q: "6. Who puts the seed in the pot?", options: ["Lina", "Omar", "Mom"], ans: 0, exp: "Lina says: 'I put a seed in a pot.'" },
+      { q: "7. What does Lina add to the pot?", options: ["a pen", "water", "a rock"], ans: 1, exp: "Lina says: 'Now I add water.'" },
+      { q: "8. Where will they put the pot?", options: ["in a bag", "in a box", "in the sun"], ans: 2, exp: "They will put the pot in the sun." },
+      { q: "9. Which name starts with a capital O?", options: ["pot", "Omar", "Lina"], ans: 1, exp: "'Omar' is a proper noun starting with capital O." },
+      { q: "10. Which word names a thing they plant?", options: ["seed", "Lina", "Omar"], ans: 0, exp: "They plant a 'seed'." }
+    ]
+  },
+  {
+    tag: "Writing",
+    title: "5. Writing Complete Sentences: I Can Move",
+    rule: "Choose the complete sentence with a capital letter and period that matches the action.",
+    questions: [
+      { emoji: "🏃", q: "1. Picture: A boy running. Choose the matching sentence:", options: ["I can run.", "i can run", "I can swim."], ans: 0, exp: "'I can run.' matches the picture and has a capital letter and period." },
+      { emoji: "⛸️", q: "2. Picture: An ice skate. Choose the matching sentence:", options: ["I can dance.", "I can skate.", "i can skate."], ans: 1, exp: "'I can skate.' matches the ice skate and uses proper punctuation." },
+      { emoji: "💃", q: "3. Picture: A girl dancing. Choose the matching sentence:", options: ["I can run.", "I can dance", "I can dance."], ans: 2, exp: "'I can dance.' matches the picture and ends with a period." },
+      { emoji: "🏊", q: "4. Picture: A swimmer in water. Choose the matching sentence:", options: ["I can swim.", "I can skate.", "i can swim"], ans: 0, exp: "'I can swim.' matches the swimming picture and has a capital letter and period." }
+    ]
+  },
+  {
+    tag: "Writing",
+    title: "6. Writing Complete Sentences: I Want",
+    rule: "Choose the complete sentence starting with 'I want' that matches the picture.",
+    questions: [
+      { emoji: "🎒", q: "1. Picture: A red backpack. Choose the matching sentence:", options: ["I want a new bag.", "I want a hat.", "i want a new bag"], ans: 0, exp: "'I want a new bag.' matches the backpack with a capital I and a period." },
+      { emoji: "📖", q: "2. Picture: An open book. Choose the matching sentence:", options: ["I want a ball.", "I want a book.", "I want a book"], ans: 1, exp: "'I want a book.' matches the book and ends with a period." },
+      { emoji: "🧢", q: "3. Picture: A blue cap/hat. Choose the matching sentence:", options: ["i want a hat.", "I want a new bag.", "I want a hat."], ans: 2, exp: "'I want a hat.' matches the hat and starts with a capital letter." },
+      { emoji: "⚽", q: "4. Picture: A soccer ball. Choose the matching sentence:", options: ["I want a ball.", "I want a book.", "i want a ball"], ans: 0, exp: "'I want a ball.' matches the ball and has proper capitalization and period." }
+    ]
+  },
+  {
+    tag: "Writing",
+    title: "7. Writing Complete Sentences: I Use",
+    rule: "Choose the complete sentence starting with 'I use' that matches the picture.",
+    questions: [
+      { emoji: "✏️", q: "1. Picture: A pencil. Choose the matching sentence:", options: ["I use a pencil.", "I use a cup.", "i use a pencil"], ans: 0, exp: "'I use a pencil.' matches the pencil and has a capital letter and period." },
+      { emoji: "🥤", q: "2. Picture: A cup with a straw. Choose the matching sentence:", options: ["I use a map.", "I use a cup.", "I use a cup"], ans: 1, exp: "'I use a cup.' matches the cup and ends with a period." },
+      { emoji: "🖌️", q: "3. Picture: A brush. Choose the matching sentence:", options: ["I use a pencil.", "i use a brush.", "I use a brush."], ans: 2, exp: "'I use a brush.' matches the brush with proper capitalization and period." },
+      { emoji: "🗺️", q: "4. Picture: A folded map. Choose the matching sentence:", options: ["I use a map.", "I use a brush.", "i use a map"], ans: 0, exp: "'I use a map.' matches the map and ends with a period." }
+    ]
+  }
+];
+
+const formEl = document.getElementById('quiz-form');
+const submitBtn = document.getElementById('submit-btn');
+const resetBtn = document.getElementById('reset-btn');
+const submitHint = document.getElementById('submit-hint');
+const progressText = document.getElementById('progress-text');
+const progressFill = document.getElementById('progress-fill');
+const percentText = document.getElementById('percent-text');
+const scoreCard = document.getElementById('score-card');
+const scoreDisplay = document.getElementById('score-display');
+const scoreMessage = document.getElementById('score-message');
+
+let totalQuestions = 0;
+quizSections.forEach(sec => totalQuestions += sec.questions.length);
+
+function renderQuiz() {
+  formEl.innerHTML = '';
+  let qGlobalIndex = 0;
+
+  quizSections.forEach((sec, sIdx) => {
+    const sectionEl = document.createElement('div');
+    sectionEl.className = 'section-card';
+
+    let storyHTML = '';
+    if (sec.storyTitle) {
+      storyHTML = `
+        <div class="story-box">
+          <h3>${sec.storyTitle}</h3>
+          <p>${sec.storyText}</p>
+        </div>
+      `;
+    }
+
+    let questionsHTML = '';
+    sec.questions.forEach((item, qIdx) => {
+      const qId = `q_${qGlobalIndex}`;
+      const emojiHTML = item.emoji ? `<span class="emoji-badge">${item.emoji}</span>` : '';
+
+      let optionsHTML = '';
+      item.options.forEach((opt, oIdx) => {
+        const letter = String.fromCharCode(65 + oIdx);
+        optionsHTML += `
+          <label class="option-label" id="lbl_${qId}_${oIdx}">
+            <input type="radio" name="${qId}" value="${oIdx}" onchange="handleSelect('${qId}', ${oIdx})">
+            <span><strong>${letter}.</strong> ${opt}</span>
+          </label>
+        `;
+      });
+
+      questionsHTML += `
+        <div class="question-block" id="block_${qId}">
+          <div class="question-text">${emojiHTML}<span>${item.q}</span></div>
+          <div class="options-grid">${optionsHTML}</div>
+          <div class="feedback" id="fb_${qId}"></div>
+        </div>
+      `;
+      qGlobalIndex++;
+    });
+
+    sectionEl.innerHTML = `
+      <div class="section-header">
+        <span class="section-tag">${sec.tag}</span>
+        <h2 class="section-title">${sec.title}</h2>
+      </div>
+      <div class="rule-box">${sec.rule}</div>
+      ${storyHTML}
+      ${questionsHTML}
+    `;
+    formEl.appendChild(sectionEl);
+  });
+
+  updateProgress();
+}
+
+window.handleSelect = function(qId, selectedIdx) {
+  const inputs = document.querySelectorAll(`input[name="${qId}"]`);
+  inputs.forEach((inp, idx) => {
+    const lbl = document.getElementById(`lbl_${qId}_${idx}`);
+    if (idx === selectedIdx) {
+      lbl.classList.add('selected');
+    } else {
+      lbl.classList.remove('selected');
+    }
+  });
+  updateProgress();
+};
+
+function updateProgress() {
+  let answeredCount = 0;
+  for (let i = 0; i < totalQuestions; i++) {
+    const checked = document.querySelector(`input[name="q_${i}"]:checked`);
+    if (checked) answeredCount++;
+  }
+
+  const pct = Math.round((answeredCount / totalQuestions) * 100);
+  progressText.textContent = `Answered: ${answeredCount} / ${totalQuestions}`;
+  progressFill.style.width = `${pct}%`;
+  percentText.textContent = `${pct}%`;
+
+  if (answeredCount === totalQuestions) {
+    submitBtn.disabled = false;
+    submitHint.style.display = 'none';
+  } else {
+    submitBtn.disabled = true;
+    submitHint.style.display = 'block';
+    submitHint.textContent = `Please answer all ${totalQuestions} questions to unlock the Submit button (${totalQuestions - answeredCount} remaining).`;
+  }
+}
+
+submitBtn.addEventListener('click', () => {
+  let score = 0;
+  let qGlobalIndex = 0;
+
+  quizSections.forEach(sec => {
+    sec.questions.forEach(item => {
+      const qId = `q_${qGlobalIndex}`;
+      const selectedInput = document.querySelector(`input[name="${qId}"]:checked`);
+      const userAns = parseInt(selectedInput.value, 10);
+      const fbEl = document.getElementById(`fb_${qId}`);
+
+      const allInputs = document.querySelectorAll(`input[name="${qId}"]`);
+      allInputs.forEach(inp => inp.disabled = true);
+
+      const correctLbl = document.getElementById(`lbl_${qId}_${item.ans}`);
+      correctLbl.classList.add('correct-ans');
+
+      if (userAns === item.ans) {
+        score++;
+        fbEl.className = 'feedback correct';
+        fbEl.innerHTML = `✅ <strong>Correct!</strong> ${item.exp}`;
+      } else {
+        const wrongLbl = document.getElementById(`lbl_${qId}_${userAns}`);
+        wrongLbl.classList.add('wrong-ans');
+        const correctLetter = String.fromCharCode(65 + item.ans);
+        fbEl.className = 'feedback wrong';
+        fbEl.innerHTML = `❌ <strong>Incorrect.</strong> The right answer is <strong>${correctLetter}. ${item.options[item.ans]}</strong>. ${item.exp}`;
+      }
+      qGlobalIndex++;
+    });
+  });
+
+  const percentage = Math.round((score / totalQuestions) * 100);
+  scoreDisplay.textContent = `${score} / ${totalQuestions} (${percentage}%)`;
+
+  if (percentage >= 90) {
+    scoreMessage.textContent = "🌟 Outstanding work! You mastered all the Grade 1 reading, grammar, and writing topics!";
+  } else if (percentage >= 75) {
+    scoreMessage.textContent = "👏 Great job! Review the feedback below to see the few questions you missed.";
+  } else {
+    scoreMessage.textContent = "📚 Good effort! Check the explanations below and try retaking the quiz to improve your score.";
+  }
+
+  scoreCard.style.display = 'block';
+  submitBtn.style.display = 'none';
+  resetBtn.style.display = 'inline-block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+resetBtn.addEventListener('click', () => {
+  scoreCard.style.display = 'none';
+  submitBtn.style.display = 'inline-block';
+  resetBtn.style.display = 'none';
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+renderQuiz();
+</script>
+</body>
+</html>
+
